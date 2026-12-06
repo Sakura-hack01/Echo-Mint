@@ -36,12 +36,8 @@ const state = {
 const el = {
   signedOut: document.querySelector('#signed-out-flow'),
   signedIn: document.querySelector('#signed-in-flow'),
-  topbarSignedOut: document.querySelector('#topbar-signed-out'),
-  topbarSignedIn: document.querySelector('#topbar-signed-in'),
   signInBtn: document.querySelector('#sign-in-button'),
-  topbarSignInBtn: document.querySelector('#topbar-signin-btn'),
   demoModeBtn: document.querySelector('#demo-mode-button'),
-  topbarDemoBtn: document.querySelector('#topbar-demo-btn'),
   signOutBtn: document.querySelector('#sign-out-button'),
   pillChat: document.querySelector('#pill-chat'),
   pillImage: document.querySelector('#pill-image'),
@@ -94,9 +90,7 @@ function startDemoMode() {
 }
 
 el.signInBtn.onclick = () => wallet.signIn();
-el.topbarSignInBtn.onclick = () => wallet.signIn();
 el.demoModeBtn.onclick = startDemoMode;
-el.topbarDemoBtn.onclick = startDemoMode;
 
 el.signOutBtn.onclick = () => {
   if (state.demoMode) {
@@ -110,16 +104,12 @@ el.signOutBtn.onclick = () => {
 
 function showSignedOut() {
   el.signedIn.style.display = 'none';
-  el.topbarSignedIn.style.display = 'none';
   el.signedOut.style.display = 'block';
-  el.topbarSignedOut.style.display = 'flex';
 }
 
 function enterStudio() {
   el.signedOut.style.display = 'none';
-  el.topbarSignedOut.style.display = 'none';
   el.signedIn.style.display = 'block';
-  el.topbarSignedIn.style.display = 'flex';
 
   document.querySelectorAll('[data-behavior=account-id]').forEach((node) => {
     node.innerText = state.accountId;
